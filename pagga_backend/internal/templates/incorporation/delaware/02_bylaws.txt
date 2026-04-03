@@ -1,0 +1,74 @@
+BYLAWS
+OF
+{{COMPANY_NAME}}
+
+A Delaware Corporation
+
+ARTICLE I — OFFICES
+
+Section 1.1 Registered Office. The registered office of {{COMPANY_NAME}} (the "Corporation") in the State of Delaware shall be located at {{REGISTERED_AGENT_ADDRESS}}, and the registered agent shall be {{REGISTERED_AGENT_NAME}}.
+
+Section 1.2 Other Offices. The Corporation may maintain other offices at such places, either within or outside the State of Delaware, as the Board of Directors may from time to time determine.
+
+ARTICLE II — STOCKHOLDERS
+
+Section 2.1 Annual Meetings. An annual meeting of stockholders shall be held for the election of directors at such date, time, and place, either within or without the State of Delaware, as may be designated by resolution of the Board of Directors from time to time.
+
+Section 2.2 Special Meetings. Special meetings of stockholders for any purpose may be called at any time by the Board of Directors, the Chairman of the Board, or the Chief Executive Officer.
+
+Section 2.3 Notice of Meetings. Written notice of each meeting of stockholders shall be given not less than ten (10) nor more than sixty (60) days before the date of the meeting to each stockholder entitled to vote at such meeting.
+
+Section 2.4 Quorum. The holders of a majority of the stock issued and outstanding and entitled to vote, present in person or represented by proxy, shall constitute a quorum at all meetings of the stockholders.
+
+Section 2.5 Voting. Each stockholder entitled to vote shall be entitled to one vote for each share of stock held by such stockholder.
+
+ARTICLE III — BOARD OF DIRECTORS
+
+Section 3.1 General Powers. The business and affairs of the Corporation shall be managed by or under the direction of the Board of Directors.
+
+Section 3.2 Number and Term. The number of directors shall be determined from time to time by resolution of the Board of Directors but shall consist of not less than one (1) director. Each director shall hold office until the next annual meeting of stockholders and until such director's successor is elected and qualified, or until such director's earlier death, resignation, or removal.
+
+Section 3.3 Meetings. The Board of Directors may hold meetings, both regular and special, either within or outside the State of Delaware. Regular meetings of the Board of Directors may be held without notice at such time and place as shall be determined by the Board.
+
+Section 3.4 Quorum. A majority of the total number of directors shall constitute a quorum for the transaction of business.
+
+Section 3.5 Action by Written Consent. Any action required or permitted to be taken at any meeting of the Board of Directors may be taken without a meeting if all members of the Board consent in writing to such action.
+
+ARTICLE IV — OFFICERS
+
+Section 4.1 Officers. The officers of the Corporation shall be a Chief Executive Officer, a President, a Secretary, and a Treasurer. The Corporation may also have such other officers as the Board of Directors may appoint.
+
+Section 4.2 Chief Executive Officer. The Chief Executive Officer shall have general supervision over the business of the Corporation and other duties as prescribed by the Board of Directors. As of the date of adoption of these Bylaws, {{CEO_NAME}} is appointed as Chief Executive Officer.
+
+Section 4.3 President. The President shall have such powers and perform such duties as may be assigned by the Board of Directors or the Chief Executive Officer.
+
+Section 4.4 Secretary. The Secretary shall keep minutes of all meetings of stockholders and the Board of Directors and shall have charge of the stock ledger and such other books and papers as the Board may direct. As of the date of adoption of these Bylaws, {{SECRETARY_NAME}} is appointed as Secretary.
+
+Section 4.5 Treasurer. The Treasurer shall have custody of all corporate funds and securities and shall keep full and accurate accounts of receipts and disbursements. As of the date of adoption of these Bylaws, {{TREASURER_NAME}} is appointed as Treasurer.
+
+ARTICLE V — STOCK
+
+Section 5.1 Certificates. Every holder of stock shall be entitled to have a certificate representing all shares to which such holder is entitled, signed by the Chief Executive Officer or President and the Secretary or Treasurer of the Corporation.
+
+Section 5.2 Transfers. Transfers of shares of stock of the Corporation shall be made only on the stock ledger of the Corporation by the holder of record or by such holder's attorney.
+
+Section 5.3 Lost Certificates. The Board of Directors may direct that a new certificate be issued in place of any certificate theretofore issued that is alleged to have been lost, stolen, or destroyed.
+
+ARTICLE VI — FISCAL YEAR
+
+The fiscal year of the Corporation shall end on {{FISCAL_YEAR_END}} of each year.
+
+ARTICLE VII — INDEMNIFICATION
+
+The Corporation shall indemnify its directors, officers, employees, and agents to the fullest extent permitted by the Delaware General Corporation Law.
+
+ARTICLE VIII — AMENDMENTS
+
+These Bylaws may be altered, amended, or repealed by the Board of Directors at any regular or special meeting of the Board. The stockholders may also alter, amend, or repeal these Bylaws at any annual or special meeting of stockholders.
+
+CERTIFICATE OF SECRETARY
+
+I hereby certify that the foregoing Bylaws were adopted by the Board of Directors of {{COMPANY_NAME}} on {{FILING_DATE}}.
+
+________________________________________
+{{SECRETARY_NAME}}, Secretary

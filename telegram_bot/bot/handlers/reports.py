@@ -1,0 +1,182 @@
+"""Handlers for /reports, /report, and /generate commands."""
+
+import math
+from typing import Optional
+
+from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
+from telegram.ext import ContextTypes
+
+from bot.formatting import format_report_item, split_message, escape_html
+from bot.pagga_client import PaggaClient, PaggaApiError
+
+REPORTS_PER_PAGE = 5
+
+
+async def reports_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    """Handle /reports [type] — list recent reports with pagination."""
+    client: PaggaClient = context.bot_data["pagga_client"]
+    args = context.args or []
+    report_type = args[0] if args else None
+
+    try:
+        data = await client.list_reports(
+            report_type=report_type, limit=REPORTS_PER_PAGE, offset=0
+        )
+    except PaggaApiError as e:
+        await update.message.reply_text(f"Failed to fetch reports: {e.message}")
+        return
+
+    reports = data.get("reports", [])
+    total = data.get("total", 0)
+
+    if not reports:
+        await update.message.reply_text("No reports found.")
+        return
+
+    text = _format_page(reports, 0, total, report_type)
+    keyboard = _pagination_keyboard(0, total, report_type)
+    await update.message.reply_text(text, parse_mode="HTML", reply_markup=keyboard)
+
+
+async def reports_page_callback(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    """Handle pagination button presses for /reports."""
+    query = update.callback_query
+    await query.answer()
+
+    client: PaggaClient = context.bot_data["pagga_client"]
+
+    # Callback data: "rp:<offset>:<type_or_empty>"
+    parts = query.data.split(":", 2)
+    offset = int(parts[1])
+    report_type = parts[2] if len(parts) > 2 and parts[2] else None
+
+    try:
+        data = await client.list_reports(
+            report_type=report_type, limit=REPORTS_PER_PAGE, offset=offset
+        )
+    except PaggaApiError as e:
+        await query.edit_message_text(f"Failed to fetch reports: {e.message}")
+        return
+
+    reports = data.get("reports", [])
+    total = data.get("total", 0)
+
+    text = _format_page(reports, offset, total, report_type)
+    keyboard = _pagination_keyboard(offset, total, report_type)
+    await query.edit_message_text(text, parse_mode="HTML", reply_markup=keyboard)
+
+
+async def report_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    """Handle /report <id> — view a specific report."""
+    args = context.args or []
+    if not args:
+        await update.message.reply_text("Usage: /report &lt;report_id&gt;", parse_mode="HTML")
+        return
+
+    await _send_full_report(update.message.chat_id, args[0], context)
+
+
+async def report_view_callback(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    """Handle inline 'View' button from report list."""
+    query = update.callback_query
+    await query.answer()
+    report_id = query.data.split(":", 1)[1]
+    await _send_full_report(query.message.chat_id, report_id, context)
+
+
+async def generate_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    """Handle /generate <template_slug> [period_label]."""
+    client: PaggaClient = context.bot_data["pagga_client"]
+    args = context.args or []
+
+    if not args:
+        await update.message.reply_text(
+            "Usage: /generate &lt;template_slug&gt; [period]\n\n"
+            "Use /templates to see available templates.",
+            parse_mode="HTML",
+        )
+        return
+
+    slug = args[0]
+    period = " ".join(args[1:]) if len(args) > 1 else None
+
+    msg = await update.message.reply_text("Generating report... This may take up to 2 minutes.")
+
+    try:
+        data = await client.generate_report(slug, period)
+    except PaggaApiError as e:
+        await msg.edit_text(f"Generation failed: {e.message}")
+        return
+
+    report = data.get("report", {})
+    title = report.get("title", "Report")
+    report_id = report.get("id", "")
+    await msg.edit_text(
+        f"Report generated: <b>{escape_html(title)}</b>\n\n"
+        f"Use /report {report_id} to view the full report.",
+        parse_mode="HTML",
+    )
+
+
+# ── Helpers ──────────────────────────────────────────────────
+
+
+async def _send_full_report(chat_id: int, report_id: str, context: ContextTypes.DEFAULT_TYPE):
+    """Fetch and send a full report, splitting if needed."""
+    client: PaggaClient = context.bot_data["pagga_client"]
+    try:
+        data = await client.get_report(report_id)
+    except PaggaApiError as e:
+        await context.bot.send_message(chat_id, f"Failed to fetch report: {e.message}")
+        return
+
+    report = data.get("report", {})
+    title = report.get("title", "Report")
+    markdown = report.get("raw_markdown", "No content.")
+
+    header = (
+        f"<b>{escape_html(title)}</b>\n"
+        f"Type: {report.get('type', 'N/A')} | Status: {report.get('status', 'N/A')}\n"
+        f"Period: {report.get('period_label', 'N/A')}\n"
+        f"Generated by: {report.get('generated_by', 'N/A')}\n"
+        f"{'─' * 30}"
+    )
+    await context.bot.send_message(chat_id, header, parse_mode="HTML")
+
+    # Send body as plain text to preserve markdown tables/formatting
+    for chunk in split_message(markdown):
+        await context.bot.send_message(chat_id, chunk)
+
+
+def _format_page(reports: list, offset: int, total: int, report_type: Optional[str]) -> str:
+    page = offset // REPORTS_PER_PAGE + 1
+    total_pages = max(1, math.ceil(total / REPORTS_PER_PAGE))
+    type_label = f" ({report_type})" if report_type else ""
+
+    header = f"<b>Reports{type_label}</b> — Page {page}/{total_pages} ({total} total)\n\n"
+    items = "\n\n".join(format_report_item(r) for r in reports)
+    return header + items
+
+
+def _pagination_keyboard(
+    offset: int, total: int, report_type: Optional[str]
+) -> Optional[InlineKeyboardMarkup]:
+    type_suffix = report_type or ""
+    buttons = []
+
+    if offset > 0:
+        buttons.append(
+            InlineKeyboardButton(
+                "< Prev", callback_data=f"rp:{offset - REPORTS_PER_PAGE}:{type_suffix}"
+            )
+        )
+    if offset + REPORTS_PER_PAGE < total:
+        buttons.append(
+            InlineKeyboardButton(
+                "Next >", callback_data=f"rp:{offset + REPORTS_PER_PAGE}:{type_suffix}"
+            )
+        )
+
+    if not buttons:
+        return None
+    return InlineKeyboardMarkup([buttons])

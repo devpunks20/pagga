@@ -1,0 +1,933 @@
+basePath: /api/v1/
+definitions:
+  controller.CreateContractPartyInput:
+    properties:
+      levelName:
+        type: string
+      parameters:
+        additionalProperties: true
+        type: object
+      partyId:
+        type: string
+      role:
+        type: integer
+      roleName:
+        type: string
+      type:
+        type: string
+    type: object
+  controller.CreateContractRequest:
+    properties:
+      contractKey:
+        type: string
+      parameters:
+        additionalProperties: true
+        type: object
+      parties:
+        items:
+          $ref: '#/definitions/controller.CreateContractPartyInput'
+        type: array
+      signatoriesIds:
+        items:
+          type: string
+        type: array
+      templateId:
+        type: string
+    required:
+    - templateId
+    type: object
+  controller.ErrorResponse:
+    properties:
+      error:
+        example: error message
+        type: string
+    type: object
+  controller.SignContractRequest:
+    properties:
+      fileHash:
+        type: string
+      signatureData:
+        type: string
+    required:
+    - signatureData
+    type: object
+  controller.refreshTokenRequest:
+    properties:
+      refresh_token:
+        type: string
+    required:
+    - refresh_token
+    type: object
+  entity.PrivyAuthRequest:
+    properties:
+      linked_account_id:
+        type: string
+      linked_account_type:
+        type: string
+      privy_user_id:
+        type: string
+      privy_wallet_address:
+        type: string
+    required:
+    - linked_account_id
+    - linked_account_type
+    type: object
+  entity.PrivyAuthResponse:
+    properties:
+      access_token:
+        type: string
+      privy_user_id:
+        type: string
+      refresh_token:
+        type: string
+      user:
+        $ref: '#/definitions/models.User'
+    type: object
+  models.Contract:
+    properties:
+      contractKey:
+        type: string
+      createdAt:
+        type: string
+      creatorId:
+        type: string
+      externalId:
+        type: string
+      fileData:
+        $ref: '#/definitions/models.JSONB'
+      fileHash:
+        type: string
+      id:
+        type: integer
+      isShared:
+        type: boolean
+      metadata:
+        $ref: '#/definitions/models.JSONB'
+      parameters:
+        $ref: '#/definitions/models.JSONB'
+      parties:
+        items:
+          $ref: '#/definitions/models.ContractParty'
+        type: array
+      signatoriesIds:
+        items:
+          type: string
+        type: array
+      status:
+        $ref: '#/definitions/models.ContractStatus'
+      templateId:
+        type: string
+      updatedAt:
+        type: string
+    type: object
+  models.ContractParty:
+    properties:
+      contractId:
+        type: integer
+      id:
+        type: integer
+      levelName:
+        type: string
+      parameters:
+        $ref: '#/definitions/models.JSONB'
+      partyId:
+        description: usually email
+        type: string
+      photoUrl:
+        type: string
+      role:
+        type: integer
+      roleName:
+        type: string
+      type:
+        type: string
+    type: object
+  models.ContractStatus:
+    enum:
+    - DRAFT
+    - READY_FOR_SIGN
+    - PARTIALLY_SIGNED
+    - SIGNED
+    - DECLINED
+    - EXPIRED
+    - CANCELLED
+    type: string
+    x-enum-varnames:
+    - ContractStatusDraft
+    - ContractStatusReadyForSign
+    - ContractStatusPartiallySigned
+    - ContractStatusSigned
+    - ContractStatusDeclined
+    - ContractStatusExpired
+    - ContractStatusCancelled
+  models.CreateTemplateRequest:
+    properties:
+      definitions:
+        additionalProperties: true
+        type: object
+      description:
+        type: string
+      emoji:
+        type: string
+      multipleParties:
+        type: boolean
+      name:
+        type: string
+      parentId:
+        type: string
+      questions:
+        additionalProperties: true
+        type: object
+      status:
+        type: string
+      tips:
+        additionalProperties: true
+        type: object
+      title:
+        type: string
+    required:
+    - name
+    - title
+    type: object
+  models.JSONB:
+    properties:
+      data: {}
+    type: object
+  models.SignatureData:
+    properties:
+      fileHash:
+        type: string
+      signatures:
+        items:
+          $ref: '#/definitions/models.UserSignature'
+        type: array
+    type: object
+  models.Template:
+    properties:
+      createdAt:
+        type: string
+      definitions:
+        $ref: '#/definitions/models.JSONB'
+      description:
+        type: string
+      emoji:
+        type: string
+      externalId:
+        type: string
+      id:
+        type: integer
+      multipleParties:
+        type: boolean
+      name:
+        type: string
+      parentId:
+        type: integer
+      questions:
+        $ref: '#/definitions/models.JSONB'
+      status:
+        type: string
+      tips:
+        $ref: '#/definitions/models.JSONB'
+      title:
+        type: string
+      updatedAt:
+        type: string
+    type: object
+  models.TemplatesResponse:
+    properties:
+      templates:
+        items:
+          $ref: '#/definitions/models.Template'
+        type: array
+    type: object
+  models.UpdateTemplateRequest:
+    properties:
+      definitions:
+        additionalProperties: true
+        type: object
+      description:
+        type: string
+      emoji:
+        type: string
+      multipleParties:
+        type: boolean
+      name:
+        type: string
+      questions:
+        additionalProperties: true
+        type: object
+      status:
+        type: string
+      tips:
+        additionalProperties: true
+        type: object
+      title:
+        type: string
+    type: object
+  models.User:
+    properties:
+      contractsRemaining:
+        type: integer
+      createdAt:
+        type: string
+      email:
+        type: string
+      emailVerified:
+        type: boolean
+      firstName:
+        type: string
+      id:
+        type: integer
+      lastName:
+        type: string
+      photoUrl:
+        type: string
+      privyUserId:
+        type: string
+      privyWalletAddress:
+        type: string
+      updatedAt:
+        type: string
+      username:
+        type: string
+    type: object
+  models.UserSignature:
+    properties:
+      signatureData:
+        type: string
+      signedAt:
+        type: string
+      userId:
+        type: string
+    type: object
+  services.TokenPair:
+    properties:
+      access_token:
+        type: string
+      refresh_token:
+        type: string
+    type: object
+info:
+  contact: {}
+  description: Backend API for contracts and users
+  title: Pagga Backend API
+  version: "1.0"
+paths:
+  /auth/refresh:
+    post:
+      consumes:
+      - application/json
+      description: Обновляет access/refresh токены. Передайте refresh токен в теле
+        запроса
+      parameters:
+      - description: Refresh токен
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/controller.refreshTokenRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/services.TokenPair'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/controller.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/controller.ErrorResponse'
+      summary: Обновление access/refresh токенов
+      tags:
+      - Auth
+  /contracts:
+    get:
+      consumes:
+      - application/json
+      description: Получает список контрактов пользователя
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/models.Contract'
+            type: array
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/controller.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/controller.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Получить контракты
+      tags:
+      - Contracts
+    post:
+      consumes:
+      - application/json
+      description: Создает новый контракт в статусе DRAFT
+      parameters:
+      - description: Данные контракта
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/controller.CreateContractRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/models.Contract'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/controller.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/controller.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/controller.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Создать новый контракт
+      tags:
+      - Contracts
+  /contracts/{id}:
+    delete:
+      parameters:
+      - description: Contract ID
+        in: path
+        name: id
+        required: true
+        type: string
+      responses: {}
+      security:
+      - BearerAuth: []
+      summary: Удалить контракт
+      tags:
+      - Contracts
+    get:
+      parameters:
+      - description: Contract ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Invite token for auto-binding
+        in: query
+        name: invite_token
+        type: string
+      - description: Email for auto-binding
+        in: query
+        name: email
+        type: string
+      - description: Contract ID
+        in: path
+        name: id
+        required: true
+        type: string
+      responses: {}
+      security:
+      - BearerAuth: []
+      summary: Получить контракт по ID
+      tags:
+      - Contracts
+    put:
+      parameters:
+      - description: Contract ID
+        in: path
+        name: id
+        required: true
+        type: string
+      responses: {}
+      security:
+      - BearerAuth: []
+      summary: Обновить контракт
+      tags:
+      - Contracts
+  /contracts/{id}/public-share:
+    post:
+      parameters:
+      - description: Contract ID
+        in: path
+        name: id
+        required: true
+        type: string
+      responses: {}
+      security:
+      - BearerAuth: []
+      summary: Создать публичную ссылку
+      tags:
+      - Contracts
+  /contracts/{id}/share:
+    post:
+      parameters:
+      - description: Contract ID
+        in: path
+        name: id
+        required: true
+        type: string
+      responses: {}
+      security:
+      - BearerAuth: []
+      summary: Поделиться контрактом
+      tags:
+      - Contracts
+  /contracts/{id}/sign:
+    post:
+      consumes:
+      - application/json
+      description: Saves a user's signature for a contract
+      parameters:
+      - description: Contract ID (external or numeric)
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Signature data
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/controller.SignContractRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.SignatureData'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/controller.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/controller.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/controller.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/controller.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Sign a contract
+      tags:
+      - Contracts
+  /contracts/{id}/signatures:
+    get:
+      parameters:
+      - description: Contract ID
+        in: path
+        name: id
+        required: true
+        type: string
+      responses: {}
+      security:
+      - BearerAuth: []
+      summary: Подписи контракта
+      tags:
+      - Contracts
+  /contracts/{id}/status:
+    put:
+      parameters:
+      - description: Contract ID
+        in: path
+        name: id
+        required: true
+        type: string
+      responses: {}
+      security:
+      - BearerAuth: []
+      summary: Обновить статус контракта
+      tags:
+      - Contracts
+  /contracts/by-category:
+    get:
+      parameters:
+      - description: Category (empty = all)
+        in: query
+        name: category
+        type: string
+      responses: {}
+      security:
+      - BearerAuth: []
+      summary: Контракты по категории
+      tags:
+      - Contracts
+  /contracts/by-status:
+    get:
+      parameters:
+      - description: Status
+        in: query
+        name: status
+        required: true
+        type: string
+      responses: {}
+      security:
+      - BearerAuth: []
+      summary: Контракты по статусу
+      tags:
+      - Contracts
+  /contracts/pending:
+    get:
+      responses: {}
+      security:
+      - BearerAuth: []
+      summary: Ожидающие контракты
+      tags:
+      - Contracts
+  /contracts/public/{token}:
+    get:
+      parameters:
+      - description: Public share token
+        in: path
+        name: token
+        required: true
+        type: string
+      responses: {}
+      summary: Публичный просмотр контракта
+      tags:
+      - Contracts
+  /contracts/search:
+    get:
+      parameters:
+      - description: Search query
+        in: query
+        name: q
+        type: string
+      - description: Contract type
+        in: query
+        name: contractType
+        type: string
+      - description: Parties filter
+        in: query
+        name: parties
+        type: string
+      - description: Jurisdiction
+        in: query
+        name: jurisdiction
+        type: string
+      - description: Date from
+        in: query
+        name: dateFrom
+        type: string
+      - description: Date to
+        in: query
+        name: dateTo
+        type: string
+      - description: Status
+        in: query
+        name: status
+        type: string
+      responses: {}
+      security:
+      - BearerAuth: []
+      summary: Поиск контрактов
+      tags:
+      - Contracts
+  /contracts/template/{templateId}:
+    get:
+      parameters:
+      - description: Template ID
+        in: path
+        name: templateId
+        required: true
+        type: string
+      responses: {}
+      security:
+      - BearerAuth: []
+      summary: Контракты по шаблону
+      tags:
+      - Contracts
+  /contracts/view/{token}:
+    get:
+      parameters:
+      - description: Share token
+        in: path
+        name: token
+        required: true
+        type: string
+      responses: {}
+      summary: Просмотр контракта по токену (редирект)
+      tags:
+      - Contracts
+  /privy/authenticate:
+    post:
+      consumes:
+      - application/json
+      description: Авторизует пользователя через Privy (email, OAuth, wallet) и возвращает
+        JWT токены
+      parameters:
+      - description: Данные авторизации
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/entity.PrivyAuthRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/entity.PrivyAuthResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/controller.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/controller.ErrorResponse'
+      summary: Авторизация через Privy
+      tags:
+      - Privy Auth
+  /templates:
+    get:
+      consumes:
+      - application/json
+      description: Получает список всех шаблонов
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.TemplatesResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/controller.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/controller.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Получить шаблоны
+      tags:
+      - Templates
+    post:
+      consumes:
+      - application/json
+      description: Создает новый шаблон
+      parameters:
+      - description: Данные шаблона
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.CreateTemplateRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/models.Template'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/controller.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/controller.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/controller.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Создать шаблон
+      tags:
+      - Templates
+  /templates/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Удаляет шаблон по ID
+      parameters:
+      - description: Template External ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/controller.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/controller.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/controller.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Удалить шаблон
+      tags:
+      - Templates
+    get:
+      consumes:
+      - application/json
+      description: Получает шаблон по ID
+      parameters:
+      - description: Template External ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.Template'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/controller.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/controller.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/controller.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Получить шаблон
+      tags:
+      - Templates
+    put:
+      consumes:
+      - application/json
+      description: Обновляет существующий шаблон
+      parameters:
+      - description: Template External ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Данные для обновления
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.UpdateTemplateRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.Template'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/controller.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/controller.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/controller.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/controller.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Обновить шаблон
+      tags:
+      - Templates
+  /users/me:
+    get:
+      consumes:
+      - application/json
+      description: Возвращает данные текущего авторизованного пользователя
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.User'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/controller.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/controller.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Получить текущего пользователя
+      tags:
+      - Users
+  /users/me/status:
+    get:
+      consumes:
+      - application/json
+      description: Возвращает информацию о том, что нужно сделать пользователю перед
+        работой с контрактами
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/controller.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/controller.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Проверить статус готовности пользователя
+      tags:
+      - Users
+securityDefinitions:
+  BearerAuth:
+    description: 'Введите токен авторизации в формате: Bearer {token}'
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"

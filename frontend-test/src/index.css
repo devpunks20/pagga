@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-bg: #f3f4f6;
+    --color-bg-secondary: #ffffff;
+    --color-bg-block: #fbfbfb;
+    --color-border: #e5e7eb;
+    --color-text-dark: #111827;
+    --color-text-secondary: #6b7280;
+    --color-text-warning: #ef4444;
+    --color-text-purple: #68004d;
+    --color-input-bg: #f9fafb;
+    --color-input-border: #e5e7eb;
+    --color-input-placeholder: #9ca3af;
+    --color-input-active: #68004d;
+    --color-form-label: #374151;
+    --color-button: #fecc09;
+    --color-button-border: #feb709;
+    --color-step-active: #68004d;
+    --color-step-passed: #facc15;
+    --color-step-inactive: #d1d5db;
+    /* Status badge colors */
+    --color-status-draft: #9ca3af;
+    --color-status-draft-bg: #f3f4f6;
+    --color-status-ready: #2563eb;
+    --color-status-ready-bg: #dbeafe;
+    --color-status-partial: #d97706;
+    --color-status-partial-bg: #fef3c7;
+    --color-status-signed: #059669;
+    --color-status-signed-bg: #d1fae5;
+    --color-status-declined: #dc2626;
+    --color-status-declined-bg: #fee2e2;
+    --color-status-expired: #6b7280;
+    --color-status-expired-bg: #f3f4f6;
+    --color-status-cancelled: #6b7280;
+    --color-status-cancelled-bg: #f3f4f6;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text-dark);
+  }
+}

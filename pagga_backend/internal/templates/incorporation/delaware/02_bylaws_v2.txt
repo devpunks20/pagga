@@ -1,0 +1,111 @@
+BYLAWS
+OF
+{{COMPANY_NAME}}
+
+A Delaware Corporation
+
+Adopted as of {{FILING_DATE}}
+
+ARTICLE I — CORPORATE OFFICES
+
+Section 1.1. Registered Office
+The registered office of the Corporation shall be in the State of Delaware at {{REGISTERED_AGENT_ADDRESS}}. The name of the registered agent at such address is {{REGISTERED_AGENT_NAME}}.
+
+Section 1.2. Principal Office
+The principal office of the Corporation shall be at {{BUSINESS_ADDRESS}}, or at such other place as the Board of Directors may from time to time determine.
+
+ARTICLE II — STOCKHOLDERS
+
+Section 2.1. Annual Meeting
+An annual meeting of stockholders shall be held for the election of directors at such date, time, and place, either within or without the State of Delaware, as may be designated by resolution of the Board of Directors from time to time. Any other proper business may be transacted at the annual meeting.
+
+Section 2.2. Special Meetings
+Special meetings of stockholders may be called at any time by the Board of Directors, the Chairperson of the Board, or the Chief Executive Officer. Business transacted at any special meeting shall be limited to the purposes stated in the notice of the meeting.
+
+Section 2.3. Notice of Meetings
+Written notice of each meeting of stockholders shall be given not less than ten (10) nor more than sixty (60) days before the date of the meeting to each stockholder entitled to vote at such meeting. Such notice shall state the place, if any, date, and hour of the meeting, the means of remote communications, if any, and, in the case of a special meeting, the purpose or purposes for which the meeting is called.
+
+Section 2.4. Quorum
+The holders of a majority of the stock issued and outstanding and entitled to vote, present in person or represented by proxy, shall constitute a quorum for the transaction of business at all meetings of stockholders.
+
+Section 2.5. Action Without Meeting
+Unless otherwise provided in the Certificate of Incorporation, any action required or permitted to be taken at any annual or special meeting of stockholders may be taken without a meeting, without prior notice, and without a vote, if a consent or consents in writing, setting forth the action so taken, shall be signed by the holders of outstanding stock having not less than the minimum number of votes that would be necessary to authorize or take such action at a meeting.
+
+ARTICLE III — BOARD OF DIRECTORS
+
+Section 3.1. General Powers
+The business and affairs of the Corporation shall be managed by or under the direction of the Board of Directors.
+
+Section 3.2. Number, Qualification, and Term
+The number of directors shall be fixed from time to time by resolution of the Board of Directors. Directors need not be stockholders. Each director shall serve until the next annual meeting of stockholders or until a successor is duly elected and qualified, or until the director's earlier death, resignation, or removal.
+
+Section 3.3. Regular Meetings
+Regular meetings of the Board of Directors may be held at such times and places as shall from time to time be determined by the Board of Directors.
+
+Section 3.4. Special Meetings
+Special meetings of the Board of Directors may be called by the Chairperson of the Board, the Chief Executive Officer, or by any two directors then in office.
+
+Section 3.5. Quorum
+A majority of the total number of directors then in office shall constitute a quorum for the transaction of business. The act of a majority of the directors present at any meeting at which there is a quorum shall be the act of the Board of Directors.
+
+Section 3.6. Action Without Meeting
+Unless otherwise restricted by the Certificate of Incorporation, any action required or permitted to be taken at any meeting of the Board of Directors may be taken without a meeting, if all members of the Board of Directors consent thereto in writing or by electronic transmission.
+
+Section 3.7. Compensation
+Unless otherwise restricted by the Certificate of Incorporation, the Board of Directors shall have the authority to fix the compensation of directors.
+
+ARTICLE IV — OFFICERS
+
+Section 4.1. Officers
+The officers of the Corporation shall be a Chief Executive Officer, a Secretary, and a Treasurer. The Corporation may also have, at the discretion of the Board of Directors, a Chairperson of the Board, a President, one or more Vice Presidents, a Chief Financial Officer, one or more Assistant Secretaries, one or more Assistant Treasurers, and any such other officers as may be appointed by the Board of Directors.
+
+Section 4.2. Appointment and Term
+The officers of the Corporation shall be appointed by the Board of Directors. Each officer shall hold office until a successor is duly appointed and qualified, or until the officer's earlier death, resignation, or removal.
+
+Section 4.3. Chief Executive Officer
+The Chief Executive Officer shall, subject to the control of the Board of Directors, have general supervision, direction, and control of the business and affairs of the Corporation. The Chief Executive Officer shall preside at all meetings of the stockholders and, in the absence of the Chairperson of the Board, at all meetings of the Board of Directors.
+
+Section 4.4. Secretary
+The Secretary shall keep or cause to be kept, at the principal executive office of the Corporation, a book of minutes of all meetings and actions of directors and stockholders. The Secretary shall give, or cause to be given, notice of all meetings of the stockholders and of the Board of Directors.
+
+Section 4.5. Treasurer
+The Treasurer shall keep and maintain, or cause to be kept and maintained, adequate and correct books and records of accounts of the properties and business transactions of the Corporation. The Treasurer shall deposit all moneys and other valuables in the name and to the credit of the Corporation.
+
+ARTICLE V — STOCK
+
+Section 5.1. Stock Certificates
+The shares of the Corporation may be represented by certificates or may be uncertificated. The Board of Directors may provide by resolution that some or all of any class or series of stock shall be uncertificated shares.
+
+Section 5.2. Transfer of Stock
+Transfers of shares of stock of the Corporation shall be made on the books of the Corporation by the holder thereof, or by such holder's attorney thereunto authorized by a power of attorney duly executed and filed with the Secretary of the Corporation.
+
+ARTICLE VI — INDEMNIFICATION
+
+Section 6.1. Right to Indemnification
+Each person who was or is made a party or is threatened to be made a party to or is otherwise involved in any action, suit, or proceeding by reason of the fact that he or she is or was a director or officer of the Corporation shall be indemnified and held harmless by the Corporation to the fullest extent authorized by the Delaware General Corporation Law.
+
+Section 6.2. Advancement of Expenses
+The Corporation shall pay the expenses (including attorneys' fees) incurred by a director or officer in defending any Proceeding in advance of its final disposition; provided, however, that the payment of expenses shall be made only upon receipt of an undertaking by such person to repay all amounts advanced if it shall ultimately be determined that such person is not entitled to be indemnified.
+
+ARTICLE VII — GENERAL PROVISIONS
+
+Section 7.1. Fiscal Year
+The fiscal year of the Corporation shall end on {{FISCAL_YEAR_END}} of each year, or such other date as may be fixed by resolution of the Board of Directors.
+
+Section 7.2. Corporate Seal
+The Corporation may have a corporate seal, which shall be in such form as shall be approved from time to time by the Board of Directors.
+
+Section 7.3. Amendment
+These Bylaws may be altered, amended, or repealed, and new Bylaws may be adopted, by the Board of Directors or by the stockholders. The stockholders may prescribe that any Bylaw made by them shall not be altered, amended, or repealed by the Board of Directors.
+
+Section 7.4. Severability
+If any provision of these Bylaws shall be held to be invalid, illegal, or unenforceable for any reason whatsoever, the validity, legality, and enforceability of the remaining provisions shall not in any way be affected or impaired thereby.
+
+CERTIFICATE OF ADOPTION
+
+The undersigned hereby certifies that the foregoing Bylaws were adopted as the Bylaws of {{COMPANY_NAME}} on {{FILING_DATE}}.
+
+________________________________________
+Name: {{INCORPORATOR_NAME}}
+Title: Sole Incorporator
+Date: {{FILING_DATE}}

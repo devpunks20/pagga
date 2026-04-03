@@ -1,0 +1,65 @@
+ACTION BY WRITTEN CONSENT
+OF THE SOLE INCORPORATOR
+OF
+{{COMPANY_NAME}}
+
+Effective as of {{FILING_DATE}}
+
+The undersigned, being the sole incorporator of {{COMPANY_NAME}}, a Delaware corporation (the "Corporation"), acting pursuant to Section 108 of the Delaware General Corporation Law, hereby takes the following actions and adopts the following resolutions by written consent, effective as of the date set forth above:
+
+1. Certificate of Incorporation
+
+RESOLVED, that the Certificate of Incorporation of the Corporation, as filed with the Secretary of State of the State of Delaware, is hereby ratified, confirmed, and approved in all respects.
+
+2. Adoption of Bylaws
+
+RESOLVED, that the Bylaws attached hereto are hereby adopted as the Bylaws of the Corporation.
+
+3. Election of Initial Director(s)
+
+RESOLVED, that the following person(s) are hereby elected as the initial director(s) of the Corporation, to serve until the first annual meeting of stockholders or until their successors are duly elected and qualified:
+
+{{DIRECTOR_NAMES}}
+
+4. Appointment of Officers
+
+RESOLVED, that the following persons are hereby appointed as the initial officers of the Corporation, to serve at the pleasure of the Board of Directors:
+
+Chief Executive Officer: {{CEO_NAME}}
+Secretary: {{SECRETARY_NAME}}
+Treasurer: {{TREASURER_NAME}}
+
+5. Authorization of Common Stock
+
+RESOLVED, that the Corporation is authorized to issue {{AUTHORIZED_SHARES}} shares of Common Stock, par value {{PAR_VALUE}} per share, as set forth in the Certificate of Incorporation.
+
+6. Initial Stock Issuance
+
+RESOLVED, that the officers of the Corporation are hereby authorized, upon receipt of appropriate payment and executed stock purchase agreements, to issue shares of the Corporation's Common Stock to the founders in accordance with the allocation determined by the Board of Directors.
+
+7. Fiscal Year
+
+RESOLVED, that the fiscal year of the Corporation shall end on {{FISCAL_YEAR_END}} of each year.
+
+8. Bank Account and Treasury
+
+RESOLVED, that the officers of the Corporation are hereby authorized to open one or more bank accounts, treasury accounts, and digital asset wallets in the name of the Corporation and to designate the signatories thereon.
+
+9. Federal Tax Identification Number
+
+RESOLVED, that the officers of the Corporation are hereby authorized to apply for a Federal Employer Identification Number (EIN) from the Internal Revenue Service on behalf of the Corporation.
+
+10. Section 83(b) Elections
+
+RESOLVED, that each founder who purchases restricted stock shall be advised to consult with their own tax advisor regarding the advisability of filing an election under Section 83(b) of the Internal Revenue Code of 1986, as amended, with the Internal Revenue Service within thirty (30) days after the date of transfer of such stock.
+
+11. General Authorization
+
+RESOLVED, that the officers and directors of the Corporation are hereby authorized and directed to take any and all actions, execute any and all documents, and do any and all things necessary or advisable to carry out the purposes and intent of the foregoing resolutions.
+
+IN WITNESS WHEREOF, the undersigned sole incorporator has executed this Action by Written Consent effective as of the date first written above.
+
+________________________________________
+Name: {{INCORPORATOR_NAME}}
+Title: Sole Incorporator
+Date: {{FILING_DATE}}

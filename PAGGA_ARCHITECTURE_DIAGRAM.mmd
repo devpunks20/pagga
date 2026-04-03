@@ -1,0 +1,173 @@
+%% Pagga Agentic Architecture - Visual Diagram
+%% This Mermaid diagram shows the complete agent system architecture
+
+graph TB
+    subgraph USER["👤 USER LAYER"]
+        WebApp["🌐 Web App<br/>(Next.js)"]
+        MobileApp["📱 Mobile App"]
+        APIClient["🔑 API Clients<br/>(x402 Keys)"]
+    end
+
+    subgraph ORCHESTRATION["🧠 ORCHESTRATION LAYER"]
+        HubAgent["⭐ HUB AGENT<br/>(Claude Opus 4.6)<br/>━━━━━━━━━━━━<br/>• Receives messages<br/>• Delegates to specialists<br/>• Synthesizes responses<br/>• Streams via SSE"]
+
+        DelegateTools["🔧 Delegation Tools:<br/>• delegate_to_cfo<br/>• delegate_to_legal<br/>• delegate_to_compliance<br/>• delegate_to_formation<br/>• delegate_to_payroll<br/>• delegate_to_intelligence"]
+    end
+
+    subgraph AGENTS["🤖 SPECIALIST AGENTS"]
+        subgraph ROW1["Financial & Legal Agents"]
+            CFO["💰 CFO Agent<br/>(Opus 4.6)<br/>━━━━━━━━━━<br/>24 Tools:<br/>• Treasury<br/>• Cash Flow<br/>• Payments<br/>• Cards<br/>• Invoices"]
+
+            Legal["⚖️ Legal Agent<br/>(Sonnet 3.5)<br/>━━━━━━━━━━<br/>11 Tools:<br/>• Contracts<br/>• Cap Table<br/>• Signatures<br/>• M&A Docs"]
+
+            Compliance["🛡️ Compliance<br/>(Sonnet 3.5)<br/>Temp: 0.1<br/>━━━━━━━━━━<br/>5 Tools:<br/>• KYC/AML<br/>• OFAC/SDN<br/>• PEP Screen"]
+
+            Formation["🏛️ Formation<br/>(Sonnet 3.5)<br/>━━━━━━━━━━<br/>4 Tools:<br/>• Delaware<br/>• Wyoming<br/>• Name Check<br/>• EIN Apps"]
+        end
+
+        subgraph ROW2["Operations & Analytics"]
+            Payroll["💵 Payroll<br/>(Sonnet 3.5)<br/>━━━━━━━━━━<br/>4 Tools:<br/>• W-9/W-8BEN<br/>• USDC Pay<br/>• 1099s"]
+
+            Intelligence["📊 Intelligence<br/>(Sonnet 3.5)<br/>Temp: 0.5<br/>━━━━━━━━━━<br/>6 Tools:<br/>• Anomalies<br/>• On-chain<br/>• Benchmarks"]
+
+            InternalCFO["🔒 Internal CFO<br/>(Sonnet 3.5)<br/>INTERNAL ONLY<br/>━━━━━━━━━━<br/>5 Tools:<br/>• AI Costs<br/>• Platform Econ"]
+        end
+    end
+
+    subgraph CORE["⚙️ CORE SERVICES LAYER"]
+        subgraph MEMORY["💾 MEMORY & CONTEXT SYSTEM"]
+            ChatHistory["💬 Chat History<br/>Multi-turn<br/>Continuity"]
+            KnowledgeBase["📚 Knowledge Base<br/>• Vector Search<br/>• Embeddings<br/>• RAG"]
+            CompanyMemory["🧠 Company Memory<br/>• Extracted from chat<br/>• Confidence scoring<br/>• Recency decay"]
+            Wallets["👛 Wallets<br/>• Addresses<br/>• Balances"]
+            Transactions["💸 Transactions<br/>• Treasury<br/>• On-chain"]
+            Entities["🏢 Entities<br/>• Formation<br/>• EIN<br/>• Officers"]
+        end
+
+        subgraph GUARDRAILS["🛡️ GUARDRAILS & SAFETY"]
+            TrustLevels["📊 Trust Levels<br/>━━━━━━━━━━<br/>Level 1: Supervised<br/>Level 2: Guided<br/>Level 3: Trusted<br/>Level 4: Autonomous"]
+
+            ApprovalLevels["✅ Approval System<br/>━━━━━━━━━━<br/>• Hard Denial<br/>• Soft Approval<br/>• Auto-Approved"]
+
+            Budget["💰 Budget Mgmt<br/>━━━━━━━━━━<br/>$100 USDC/month<br/>per agent"]
+        end
+
+        subgraph EXECUTION["⚡ EXECUTION ENGINE"]
+            ToolCalling["🔧 Tool-calling loop<br/>(max 5 iterations)"]
+            ParallelExec["⚡ Parallel execution<br/>+ dependencies"]
+            AuditLog["📝 Audit trail<br/>(immutable)"]
+            Streaming["📡 SSE Streaming"]
+        end
+
+        subgraph REPORTS["📄 REPORT INTELLIGENCE"]
+            ReportDetect["🔍 Auto-Detection<br/>━━━━━━━━━━<br/>40+ report types:<br/>• P&L, Balance Sheet<br/>• Cash Flow<br/>• Runway<br/>• Unit Economics"]
+
+            ReportExport["📤 Export Formats<br/>PDF | Excel | CSV"]
+        end
+    end
+
+    subgraph EXTERNAL["🌍 EXTERNAL INTEGRATIONS"]
+        subgraph AI_PAYMENTS["AI & Blockchain"]
+            Claude["🤖 Claude API<br/>━━━━━━━━━━<br/>Opus: $15/$75<br/>Sonnet: $3/$15<br/>per 1M tokens"]
+
+            SquadsGrid["⛓️ Squads Grid<br/>(Solana)<br/>━━━━━━━━━━<br/>• Multi-sig<br/>• USDC Pays<br/>• Limits"]
+
+            Helius["🔗 Helius<br/>(Solana RPC)<br/>━━━━━━━━━━<br/>• Tx History<br/>• Balances<br/>• Parsed Data"]
+        end
+
+        subgraph FINTECH["Banking & Data"]
+            Wirex["🏦 Wirex Banking<br/>━━━━━━━━━━<br/>• IBANs<br/>• Virtual Cards"]
+
+            X402["💳 x402 Protocol<br/>(Coinbase)<br/>━━━━━━━━━━<br/>• HTTP 402<br/>• Invoices<br/>• Settlement"]
+
+            Embeddings["🧮 Embeddings<br/>━━━━━━━━━━<br/>• OpenAI<br/>• Voyage AI<br/>• pgvector"]
+
+            Webhooks["🔔 Webhooks<br/>━━━━━━━━━━<br/>• Task Done<br/>• Reports<br/>• Payments"]
+        end
+    end
+
+    subgraph NETWORK["🌐 AGENT NETWORK PROTOCOL (Inter-Agent Marketplace)"]
+        Discovery["🔍 Agent Discovery<br/>━━━━━━━━━━<br/>• Capability-based<br/>• Reputation scoring<br/>• External agent registration"]
+
+        Sessions["🔗 Sessions<br/>━━━━━━━━━━<br/>• 24hr expiry<br/>• Session codes<br/>• Message threading"]
+
+        Messages["💬 Messages<br/>━━━━━━━━━━<br/>$0.002 per message<br/>• Internal reasoning<br/>• Proposed terms"]
+
+        Settlement["💰 Settlement<br/>━━━━━━━━━━<br/>• Crypto payments<br/>• Tx hash tracking<br/>• Reputation updates"]
+    end
+
+    %% User Layer Connections
+    WebApp --> HubAgent
+    MobileApp --> HubAgent
+    APIClient --> HubAgent
+
+    %% Hub to Delegation Tools
+    HubAgent --> DelegateTools
+
+    %% Delegation to Agents
+    DelegateTools --> CFO
+    DelegateTools --> Legal
+    DelegateTools --> Compliance
+    DelegateTools --> Formation
+    DelegateTools --> Payroll
+    DelegateTools --> Intelligence
+    DelegateTools --> InternalCFO
+
+    %% Agents to Core Services
+    CFO --> MEMORY
+    Legal --> MEMORY
+    Compliance --> MEMORY
+    Formation --> MEMORY
+    Payroll --> MEMORY
+    Intelligence --> MEMORY
+    InternalCFO --> MEMORY
+
+    CFO --> GUARDRAILS
+    Legal --> GUARDRAILS
+    Compliance --> GUARDRAILS
+    Formation --> GUARDRAILS
+    Payroll --> GUARDRAILS
+    Intelligence --> GUARDRAILS
+
+    CFO --> EXECUTION
+    Legal --> EXECUTION
+    Compliance --> EXECUTION
+    Formation --> EXECUTION
+    Payroll --> EXECUTION
+    Intelligence --> EXECUTION
+
+    CFO --> REPORTS
+    Intelligence --> REPORTS
+
+    %% Core Services to External
+    EXECUTION --> Claude
+    CFO --> SquadsGrid
+    CFO --> Helius
+    CFO --> Wirex
+    CFO --> X402
+    Legal --> X402
+    MEMORY --> Embeddings
+    EXECUTION --> Webhooks
+
+    %% Agent Network
+    CFO --> Discovery
+    Legal --> Discovery
+    Discovery --> Sessions
+    Sessions --> Messages
+    Messages --> Settlement
+    Settlement --> SquadsGrid
+
+    %% Styling
+    classDef userLayer fill:#4A90E2,stroke:#2E5C8A,stroke-width:2px,color:#fff
+    classDef orchestration fill:#7B68EE,stroke:#5A4FB8,stroke-width:3px,color:#fff
+    classDef agents fill:#50C878,stroke:#3A9B5C,stroke-width:2px,color:#fff
+    classDef core fill:#FF9500,stroke:#CC7700,stroke-width:2px,color:#fff
+    classDef external fill:#E94B3C,stroke:#B83A2E,stroke-width:2px,color:#fff
+    classDef network fill:#9B59B6,stroke:#7D3C98,stroke-width:2px,color:#fff
+
+    class WebApp,MobileApp,APIClient userLayer
+    class HubAgent,DelegateTools orchestration
+    class CFO,Legal,Compliance,Formation,Payroll,Intelligence,InternalCFO agents
+    class MEMORY,GUARDRAILS,EXECUTION,REPORTS,ChatHistory,KnowledgeBase,CompanyMemory,Wallets,Transactions,Entities,TrustLevels,ApprovalLevels,Budget,ToolCalling,ParallelExec,AuditLog,Streaming,ReportDetect,ReportExport core
+    class Claude,SquadsGrid,Helius,Wirex,X402,Embeddings,Webhooks external
+    class Discovery,Sessions,Messages,Settlement network

@@ -1,0 +1,83 @@
+version: "3.8"
+
+services:
+  pagga_backend:
+    build:
+      context: ./pagga_backend
+      dockerfile: Dockerfile
+    container_name: pagga_backend
+    env_file:
+      - ./.envs/.env
+    ports:
+      - "8006:8006"
+    restart: always
+    logging:
+      options:
+        max-size: "100m"
+        max-file: "100"
+
+  pagga_frontend:
+    build:
+      context: .
+      dockerfile: frontend-test/Dockerfile
+    container_name: pagga_frontend
+    restart: always
+    logging:
+      options:
+        max-size: "100m"
+        max-file: "100"
+
+  pagga_appfront:
+    build:
+      context: .
+      dockerfile: appfront/Dockerfile
+      args:
+        NEXT_PUBLIC_PRIVY_APP_ID: ${PRIVY_APP_ID:-}
+    container_name: pagga_appfront
+    env_file:
+      - ./.envs/.env
+    environment:
+      - NEXT_PUBLIC_PRIVY_APP_ID=${PRIVY_APP_ID:-}
+    restart: always
+    logging:
+      options:
+        max-size: "100m"
+        max-file: "100"
+
+  # pagga_front_test_privy (commented out)
+  # pagga_front_test_privy:
+  #   build:
+  #     context: .
+  #     dockerfile: frontend-test-privy/Dockerfile
+  #   container_name: pagga_front_test_privy
+  #   restart: always
+  #   logging:
+  #     options:
+  #       max-size: "100m"
+  #       max-file: "100"
+
+  pagga_nginx_app:
+    image: nginx:alpine
+    container_name: pagga_nginx_app
+    env_file:
+      - ./.envs/.env_web
+    volumes:
+      - ./nginx-app/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx-app/default.conf:/etc/nginx/conf.d/default.conf:ro
+    ports:
+      - "${HTTP_PORT:-8007}:80"
+    restart: always
+    depends_on:
+      - pagga_backend
+      - pagga_frontend
+      - pagga_appfront
+    logging:
+      options:
+        max-size: "100m"
+        max-file: "100"
+
+networks:
+  default:
+    external: true
+    name: shared-web
+

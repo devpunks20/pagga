@@ -1,0 +1,66 @@
+UNANIMOUS WRITTEN CONSENT
+OF THE BOARD OF DIRECTORS
+OF
+{{COMPANY_NAME}}
+
+Pursuant to Section 141(f) of the Delaware General Corporation Law
+
+The undersigned, constituting all of the members of the Board of Directors of {{COMPANY_NAME}}, a Delaware corporation (the "Corporation"), hereby adopt the following resolutions by unanimous written consent without a meeting, effective as of {{FILING_DATE}}:
+
+ADOPTION OF BYLAWS
+
+RESOLVED, that the Bylaws presented to the Board are hereby approved and adopted as the Bylaws of the Corporation.
+
+APPOINTMENT OF OFFICERS
+
+RESOLVED, that the following persons are hereby elected to serve as officers of the Corporation in the capacities set forth below until their respective successors are duly elected and qualified:
+
+Chief Executive Officer: {{CEO_NAME}}
+Secretary: {{SECRETARY_NAME}}
+Treasurer: {{TREASURER_NAME}}
+
+ISSUANCE OF COMMON STOCK
+
+RESOLVED, that the Corporation is authorized to issue up to {{AUTHORIZED_SHARES}} shares of Common Stock with a par value of {{PAR_VALUE}} per share.
+
+RESOLVED, that the officers of the Corporation are hereby authorized to issue shares of Common Stock to the founders and initial investors as determined by the Board of Directors.
+
+AUTHORIZATION OF STOCK CERTIFICATES
+
+RESOLVED, that the form of stock certificate presented to the Board is hereby approved and adopted as the form of certificate representing shares of Common Stock of the Corporation.
+
+ADOPTION OF FISCAL YEAR
+
+RESOLVED, that the fiscal year of the Corporation shall end on {{FISCAL_YEAR_END}}.
+
+APPROVAL OF SECTION 83(b) ELECTIONS
+
+RESOLVED, that the Corporation acknowledges and accepts any elections made under Section 83(b) of the Internal Revenue Code by persons receiving restricted stock of the Corporation.
+
+AUTHORIZATION TO OPEN BANK ACCOUNTS
+
+RESOLVED, that the officers of the Corporation are authorized to open bank accounts on behalf of the Corporation and to deposit funds of the Corporation in such accounts.
+
+RESOLVED, that any officer of the Corporation is authorized to sign checks and drafts on behalf of the Corporation.
+
+QUALIFICATION TO DO BUSINESS
+
+RESOLVED, that the officers of the Corporation are authorized to take any and all actions necessary to qualify the Corporation to do business in any jurisdiction where such qualification is required.
+
+RATIFICATION OF ACTS
+
+RESOLVED, that all acts taken by the incorporator in furtherance of the formation of the Corporation are hereby ratified, confirmed, and approved.
+
+GENERAL AUTHORIZATION
+
+RESOLVED, that the officers of the Corporation are authorized to take any and all actions necessary or advisable to carry out the foregoing resolutions and to conduct the business of the Corporation.
+
+This Unanimous Written Consent may be executed in one or more counterparts, each of which shall be deemed an original and all of which together shall constitute one and the same instrument.
+
+IN WITNESS WHEREOF, the undersigned have executed this Unanimous Written Consent as of the date first written above.
+
+________________________________________
+{{SIGNATURE_NAME}}
+Director
+
+Date: {{SIGNATURE_DATE}}

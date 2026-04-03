@@ -1,0 +1,46 @@
+CERTIFICATE OF INCORPORATION
+OF
+{{COMPANY_NAME}}
+
+A Delaware Corporation
+
+(Pursuant to Section 102 of the Delaware General Corporation Law)
+
+ARTICLE I — NAME
+The name of the corporation is {{COMPANY_NAME}} (the "Corporation").
+
+ARTICLE II — REGISTERED AGENT
+The address of the Corporation's registered office in the State of Delaware is {{REGISTERED_AGENT_ADDRESS}}. The name of the Corporation's registered agent at such address is {{REGISTERED_AGENT_NAME}}.
+
+ARTICLE III — PURPOSE
+The purpose of the Corporation is to engage in any lawful act or activity for which corporations may be organized under the General Corporation Law of the State of Delaware.
+
+ARTICLE IV — AUTHORIZED SHARES
+The total number of shares of all classes of stock which the Corporation shall have authority to issue is {{AUTHORIZED_SHARES}} shares of Common Stock, with a par value of {{PAR_VALUE}} per share.
+
+ARTICLE V — INCORPORATOR
+The name and mailing address of the incorporator are as follows:
+
+{{INCORPORATOR_NAME}}
+{{INCORPORATOR_ADDRESS}}
+
+ARTICLE VI — BOARD OF DIRECTORS
+The business and affairs of the Corporation shall be managed by or under the direction of the Board of Directors. The number of directors shall be fixed from time to time by resolution of the Board of Directors. The initial director(s) shall be appointed by the incorporator.
+
+In furtherance and not in limitation of the powers conferred by statute, the Board of Directors is expressly authorized to adopt, amend, or repeal the Bylaws of the Corporation.
+
+ARTICLE VII — LIMITATION OF LIABILITY
+To the fullest extent permitted by the Delaware General Corporation Law, as the same exists or as may hereafter be amended, a director of the Corporation shall not be personally liable to the Corporation or its stockholders for monetary damages for breach of fiduciary duty as a director. If the Delaware General Corporation Law is amended after approval by the stockholders of this Article to authorize corporate action further eliminating or limiting the personal liability of directors, then the liability of a director of the Corporation shall be eliminated or limited to the fullest extent permitted by the Delaware General Corporation Law as so amended.
+
+ARTICLE VIII — INDEMNIFICATION
+The Corporation shall indemnify, to the fullest extent permitted by applicable law, any director or officer of the Corporation who was or is a party or is threatened to be made a party to any threatened, pending, or completed action, suit, or proceeding, whether civil, criminal, administrative, or investigative (a "Proceeding"), by reason of the fact that he or she is or was a director or officer of the Corporation, against expenses (including attorneys' fees), judgments, fines, and amounts paid in settlement actually and reasonably incurred by such person in connection with any such Proceeding.
+
+ARTICLE IX — AMENDMENT
+The Corporation reserves the right to amend, alter, change, or repeal any provision contained in this Certificate of Incorporation, in the manner now or hereafter prescribed by statute, and all rights conferred upon stockholders herein are granted subject to this reservation.
+
+IN WITNESS WHEREOF, the undersigned, being the incorporator herein named, has executed this Certificate of Incorporation on this date.
+
+________________________________________
+Name: {{INCORPORATOR_NAME}}
+Title: Sole Incorporator
+Date: {{FILING_DATE}}

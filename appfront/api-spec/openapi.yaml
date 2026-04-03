@@ -1,0 +1,1448 @@
+openapi: 3.0.3
+info:
+  title: Pagga API
+  description: |
+    API for Pagga - Full-stack startup operations platform for crypto-native founders.
+
+    ## Features
+    - Company incorporation (Delaware C-Corp & Wyoming)
+    - Legal agreements with e-signature
+    - Cap table management
+    - Invoicing (crypto + fiat)
+
+    ## Authentication
+    All endpoints require Bearer token authentication (JWT).
+
+  version: 1.0.0
+  contact:
+    name: Pagga Support
+    email: support@pagga.io
+    url: https://pagga.io
+
+servers:
+  - url: https://api.pagga.io/v1
+    description: Production server
+  - url: https://staging.api.pagga.io/v1
+    description: Staging server
+  - url: http://localhost:8080/v1
+    description: Local development
+
+tags:
+  - name: Registration
+    description: Company incorporation and registration
+  - name: Agreements
+    description: Legal agreements and templates
+  - name: E-Signature
+    description: Electronic signature functionality
+  - name: Cap Table
+    description: Capitalization table management
+  - name: Health
+    description: Health check endpoints
+
+security:
+  - BearerAuth: []
+
+paths:
+  # Health Check
+  /health:
+    get:
+      tags:
+        - Health
+      summary: Health check endpoint
+      description: Check if the API is healthy and responsive
+      security: []
+      responses:
+        '200':
+          description: API is healthy
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: ok
+                  timestamp:
+                    type: string
+                    format: date-time
+                  version:
+                    type: string
+                    example: 1.0.0
+
+  # REGISTRATION ENDPOINTS
+  /registrations:
+    post:
+      tags:
+        - Registration
+      summary: Create new company registration
+      description: Submit a new company registration for Delaware C-Corp or Wyoming entity
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegistrationRequest'
+      responses:
+        '201':
+          description: Registration created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RegistrationResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+
+    get:
+      tags:
+        - Registration
+      summary: List company registrations
+      description: Retrieve all company registrations for the authenticated user
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [pending, processing, approved, completed, rejected]
+        - name: jurisdiction
+          in: query
+          schema:
+            type: string
+            enum: [delaware, wyoming]
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 20
+      responses:
+        '200':
+          description: List of registrations
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/RegistrationResponse'
+                  pagination:
+                    $ref: '#/components/schemas/Pagination'
+
+  /registrations/{id}:
+    get:
+      tags:
+        - Registration
+      summary: Get registration details
+      description: Retrieve detailed information about a specific registration
+      parameters:
+        - $ref: '#/components/parameters/RegistrationId'
+      responses:
+        '200':
+          description: Registration details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RegistrationResponse'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+    patch:
+      tags:
+        - Registration
+      summary: Update registration
+      description: Update registration information (only allowed in pending status)
+      parameters:
+        - $ref: '#/components/parameters/RegistrationId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegistrationUpdateRequest'
+      responses:
+        '200':
+          description: Registration updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RegistrationResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /registrations/{id}/status:
+    get:
+      tags:
+        - Registration
+      summary: Get registration status
+      description: Retrieve current status and timeline of a registration
+      parameters:
+        - $ref: '#/components/parameters/RegistrationId'
+      responses:
+        '200':
+          description: Registration status
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RegistrationStatus'
+
+  # AGREEMENT ENDPOINTS
+  /agreements/templates:
+    get:
+      tags:
+        - Agreements
+      summary: List agreement templates
+      description: Retrieve all available agreement templates (SAFE, NDA, Consulting, Employment)
+      parameters:
+        - name: type
+          in: query
+          schema:
+            type: string
+            enum: [safe, nda, consulting, employment, advisor]
+        - name: category
+          in: query
+          schema:
+            type: string
+            enum: [investment, legal, employment, contractor]
+      responses:
+        '200':
+          description: List of agreement templates
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/AgreementTemplate'
+
+  /agreements:
+    post:
+      tags:
+        - Agreements
+      summary: Create agreement from template
+      description: Create a new agreement based on a template with custom variables
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AgreementRequest'
+      responses:
+        '201':
+          description: Agreement created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AgreementResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+
+    get:
+      tags:
+        - Agreements
+      summary: List agreements
+      description: Retrieve all agreements for the authenticated user
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [draft, pending_signature, signed, executed, terminated]
+        - name: type
+          in: query
+          schema:
+            type: string
+            enum: [safe, nda, consulting, employment, advisor]
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 20
+      responses:
+        '200':
+          description: List of agreements
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/AgreementResponse'
+                  pagination:
+                    $ref: '#/components/schemas/Pagination'
+
+  /agreements/{id}:
+    get:
+      tags:
+        - Agreements
+      summary: Get agreement details
+      description: Retrieve detailed information about a specific agreement
+      parameters:
+        - $ref: '#/components/parameters/AgreementId'
+      responses:
+        '200':
+          description: Agreement details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AgreementResponse'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+    patch:
+      tags:
+        - Agreements
+      summary: Update agreement
+      description: Update agreement details (only allowed in draft status)
+      parameters:
+        - $ref: '#/components/parameters/AgreementId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AgreementUpdateRequest'
+      responses:
+        '200':
+          description: Agreement updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AgreementResponse'
+
+  /agreements/{id}/pdf:
+    get:
+      tags:
+        - Agreements
+      summary: Download agreement as PDF
+      description: Generate and download the agreement as a PDF file
+      parameters:
+        - $ref: '#/components/parameters/AgreementId'
+      responses:
+        '200':
+          description: PDF file
+          content:
+            application/pdf:
+              schema:
+                type: string
+                format: binary
+
+  # E-SIGNATURE ENDPOINTS
+  /signatures/requests:
+    post:
+      tags:
+        - E-Signature
+      summary: Create signature request
+      description: Create a new signature request for one or more signers
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SignatureRequest'
+      responses:
+        '201':
+          description: Signature request created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SignatureRequestResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+
+    get:
+      tags:
+        - E-Signature
+      summary: List signature requests
+      description: Retrieve all signature requests
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [pending, partially_signed, signed, expired, declined]
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 20
+      responses:
+        '200':
+          description: List of signature requests
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/SignatureRequestResponse'
+                  pagination:
+                    $ref: '#/components/schemas/Pagination'
+
+  /signatures/requests/{id}:
+    get:
+      tags:
+        - E-Signature
+      summary: Get signature request details
+      description: Retrieve detailed information about a signature request
+      parameters:
+        - $ref: '#/components/parameters/SignatureRequestId'
+      responses:
+        '200':
+          description: Signature request details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SignatureRequestResponse'
+
+  /signatures/sign:
+    post:
+      tags:
+        - E-Signature
+      summary: Sign document
+      description: Sign a document with electronic signature
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SignDocumentRequest'
+      responses:
+        '200':
+          description: Document signed successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SignDocumentResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '409':
+          description: Document already signed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /signatures/audit/{id}:
+    get:
+      tags:
+        - E-Signature
+      summary: Get signature audit trail
+      description: Retrieve complete audit trail for a signed document (timestamps, IP addresses, etc.)
+      parameters:
+        - $ref: '#/components/parameters/SignatureRequestId'
+      responses:
+        '200':
+          description: Signature audit trail
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SignatureAuditTrail'
+
+  # CAP TABLE ENDPOINTS
+  /cap-table:
+    get:
+      tags:
+        - Cap Table
+      summary: Get cap table
+      description: Retrieve the current capitalization table for the company
+      parameters:
+        - name: company_id
+          in: query
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: as_of_date
+          in: query
+          schema:
+            type: string
+            format: date
+          description: View cap table as of a specific date
+      responses:
+        '200':
+          description: Cap table data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CapTable'
+
+    post:
+      tags:
+        - Cap Table
+      summary: Add cap table entry
+      description: Add a new ownership entry (founder shares, SAFE, convertible note, etc.)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CapTableEntryRequest'
+      responses:
+        '201':
+          description: Cap table entry created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CapTableEntry'
+
+  /cap-table/{id}:
+    get:
+      tags:
+        - Cap Table
+      summary: Get cap table entry
+      description: Retrieve details of a specific cap table entry
+      parameters:
+        - $ref: '#/components/parameters/CapTableEntryId'
+      responses:
+        '200':
+          description: Cap table entry details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CapTableEntry'
+
+    patch:
+      tags:
+        - Cap Table
+      summary: Update cap table entry
+      description: Update an existing cap table entry
+      parameters:
+        - $ref: '#/components/parameters/CapTableEntryId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CapTableEntryUpdateRequest'
+      responses:
+        '200':
+          description: Cap table entry updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CapTableEntry'
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  parameters:
+    RegistrationId:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+      description: Registration ID
+
+    AgreementId:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+      description: Agreement ID
+
+    SignatureRequestId:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+      description: Signature request ID
+
+    CapTableEntryId:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+      description: Cap table entry ID
+
+  schemas:
+    # REGISTRATION SCHEMAS
+    RegistrationRequest:
+      type: object
+      required:
+        - jurisdiction
+        - entity_type
+        - company_name
+        - business_purpose
+        - registered_agent
+        - incorporators
+      properties:
+        jurisdiction:
+          type: string
+          enum: [delaware, wyoming]
+          description: State of incorporation
+        entity_type:
+          type: string
+          enum: [c_corp, llc]
+          description: Type of business entity
+        company_name:
+          type: string
+          minLength: 1
+          maxLength: 200
+          example: "Acme Technologies, Inc."
+        business_purpose:
+          type: string
+          maxLength: 2000
+          description: Description of business activities
+        registered_agent:
+          $ref: '#/components/schemas/RegisteredAgent'
+        incorporators:
+          type: array
+          minItems: 1
+          items:
+            $ref: '#/components/schemas/Incorporator'
+        directors:
+          type: array
+          items:
+            $ref: '#/components/schemas/Director'
+        stock_info:
+          $ref: '#/components/schemas/StockInfo'
+        fiscal_year_end:
+          type: string
+          pattern: '^\d{2}/\d{2}$'
+          example: "12/31"
+        mailing_address:
+          $ref: '#/components/schemas/Address'
+
+    RegisteredAgent:
+      type: object
+      required:
+        - name
+        - address
+      properties:
+        name:
+          type: string
+        address:
+          $ref: '#/components/schemas/Address'
+
+    Incorporator:
+      type: object
+      required:
+        - first_name
+        - last_name
+        - email
+        - address
+      properties:
+        first_name:
+          type: string
+        last_name:
+          type: string
+        email:
+          type: string
+          format: email
+        phone:
+          type: string
+        address:
+          $ref: '#/components/schemas/Address'
+
+    Director:
+      type: object
+      required:
+        - first_name
+        - last_name
+        - email
+      properties:
+        first_name:
+          type: string
+        last_name:
+          type: string
+        email:
+          type: string
+          format: email
+        title:
+          type: string
+          example: "CEO"
+
+    StockInfo:
+      type: object
+      required:
+        - authorized_shares
+        - par_value
+      properties:
+        authorized_shares:
+          type: integer
+          minimum: 1
+          example: 10000000
+        par_value:
+          type: number
+          format: float
+          minimum: 0
+          example: 0.0001
+        share_classes:
+          type: array
+          items:
+            $ref: '#/components/schemas/ShareClass'
+
+    ShareClass:
+      type: object
+      required:
+        - name
+        - shares
+      properties:
+        name:
+          type: string
+          example: "Common Stock"
+        shares:
+          type: integer
+        voting_rights:
+          type: boolean
+          default: true
+
+    Address:
+      type: object
+      required:
+        - street1
+        - city
+        - state
+        - postal_code
+        - country
+      properties:
+        street1:
+          type: string
+        street2:
+          type: string
+        city:
+          type: string
+        state:
+          type: string
+        postal_code:
+          type: string
+        country:
+          type: string
+          default: "US"
+
+    RegistrationResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        user_id:
+          type: string
+          format: uuid
+        jurisdiction:
+          type: string
+          enum: [delaware, wyoming]
+        entity_type:
+          type: string
+          enum: [c_corp, llc]
+        company_name:
+          type: string
+        status:
+          type: string
+          enum: [pending, processing, approved, completed, rejected]
+        file_number:
+          type: string
+          description: State file number (assigned after approval)
+        submitted_at:
+          type: string
+          format: date-time
+        approved_at:
+          type: string
+          format: date-time
+        completed_at:
+          type: string
+          format: date-time
+        estimated_completion:
+          type: string
+          format: date-time
+        documents:
+          type: array
+          items:
+            $ref: '#/components/schemas/Document'
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+
+    RegistrationUpdateRequest:
+      type: object
+      properties:
+        company_name:
+          type: string
+        business_purpose:
+          type: string
+        incorporators:
+          type: array
+          items:
+            $ref: '#/components/schemas/Incorporator'
+        directors:
+          type: array
+          items:
+            $ref: '#/components/schemas/Director'
+
+    RegistrationStatus:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        status:
+          type: string
+          enum: [pending, processing, approved, completed, rejected]
+        timeline:
+          type: array
+          items:
+            $ref: '#/components/schemas/StatusEvent'
+        estimated_completion:
+          type: string
+          format: date-time
+        next_steps:
+          type: array
+          items:
+            type: string
+
+    StatusEvent:
+      type: object
+      properties:
+        status:
+          type: string
+        timestamp:
+          type: string
+          format: date-time
+        description:
+          type: string
+        actor:
+          type: string
+
+    # AGREEMENT SCHEMAS
+    AgreementTemplate:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        type:
+          type: string
+          enum: [safe, nda, consulting, employment, advisor]
+        name:
+          type: string
+          example: "SAFE - Post-Money Valuation Cap"
+        description:
+          type: string
+        category:
+          type: string
+          enum: [investment, legal, employment, contractor]
+        version:
+          type: string
+          example: "2.0"
+        variables:
+          type: array
+          items:
+            $ref: '#/components/schemas/TemplateVariable'
+        preview_url:
+          type: string
+          format: uri
+
+    TemplateVariable:
+      type: object
+      properties:
+        key:
+          type: string
+          example: "purchase_amount"
+        label:
+          type: string
+          example: "Purchase Amount"
+        type:
+          type: string
+          enum: [string, number, date, boolean, address, person]
+        required:
+          type: boolean
+        default_value:
+          type: string
+        validation:
+          type: object
+
+    AgreementRequest:
+      type: object
+      required:
+        - template_id
+        - title
+        - variables
+        - parties
+      properties:
+        template_id:
+          type: string
+          format: uuid
+        title:
+          type: string
+          example: "SAFE Agreement - Acme Technologies"
+        variables:
+          type: object
+          additionalProperties: true
+          description: Key-value pairs for template variables
+        parties:
+          type: array
+          minItems: 2
+          items:
+            $ref: '#/components/schemas/Party'
+        notes:
+          type: string
+
+    Party:
+      type: object
+      required:
+        - role
+        - name
+        - email
+      properties:
+        role:
+          type: string
+          enum: [company, investor, employee, contractor, advisor, counterparty]
+        name:
+          type: string
+        email:
+          type: string
+          format: email
+        entity_name:
+          type: string
+          description: For corporate entities
+        address:
+          $ref: '#/components/schemas/Address'
+
+    AgreementResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        user_id:
+          type: string
+          format: uuid
+        template_id:
+          type: string
+          format: uuid
+        type:
+          type: string
+          enum: [safe, nda, consulting, employment, advisor]
+        title:
+          type: string
+        status:
+          type: string
+          enum: [draft, pending_signature, signed, executed, terminated]
+        parties:
+          type: array
+          items:
+            $ref: '#/components/schemas/Party'
+        pdf_url:
+          type: string
+          format: uri
+        signature_request_id:
+          type: string
+          format: uuid
+        executed_at:
+          type: string
+          format: date-time
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+
+    AgreementUpdateRequest:
+      type: object
+      properties:
+        title:
+          type: string
+        variables:
+          type: object
+          additionalProperties: true
+        parties:
+          type: array
+          items:
+            $ref: '#/components/schemas/Party'
+        notes:
+          type: string
+
+    # E-SIGNATURE SCHEMAS
+    SignatureRequest:
+      type: object
+      required:
+        - document_id
+        - document_type
+        - signers
+      properties:
+        document_id:
+          type: string
+          format: uuid
+          description: ID of the agreement or document to sign
+        document_type:
+          type: string
+          enum: [agreement, registration_doc, other]
+        signers:
+          type: array
+          minItems: 1
+          items:
+            $ref: '#/components/schemas/Signer'
+        message:
+          type: string
+          maxLength: 500
+          description: Custom message to signers
+        expires_at:
+          type: string
+          format: date-time
+          description: Expiration date for signature request
+
+    Signer:
+      type: object
+      required:
+        - name
+        - email
+        - order
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+          format: email
+        order:
+          type: integer
+          minimum: 1
+          description: Signing order (1 = first signer)
+        role:
+          type: string
+          example: "CEO"
+
+    SignatureRequestResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        document_id:
+          type: string
+          format: uuid
+        document_type:
+          type: string
+        status:
+          type: string
+          enum: [pending, partially_signed, signed, expired, declined]
+        signers:
+          type: array
+          items:
+            $ref: '#/components/schemas/SignerStatus'
+        created_at:
+          type: string
+          format: date-time
+        expires_at:
+          type: string
+          format: date-time
+        completed_at:
+          type: string
+          format: date-time
+
+    SignerStatus:
+      type: object
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+          format: email
+        order:
+          type: integer
+        status:
+          type: string
+          enum: [pending, signed, declined]
+        signed_at:
+          type: string
+          format: date-time
+        ip_address:
+          type: string
+        user_agent:
+          type: string
+
+    SignDocumentRequest:
+      type: object
+      required:
+        - signature_request_id
+        - signer_email
+        - signature_data
+        - consent
+      properties:
+        signature_request_id:
+          type: string
+          format: uuid
+        signer_email:
+          type: string
+          format: email
+        signature_data:
+          type: string
+          description: Base64-encoded signature image or typed name
+        signature_type:
+          type: string
+          enum: [drawn, typed, uploaded]
+          default: typed
+        consent:
+          type: boolean
+          description: Must be true - consent to electronic signature
+        ip_address:
+          type: string
+          description: Auto-captured by backend
+
+    SignDocumentResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        signature_request_id:
+          type: string
+          format: uuid
+        signer_email:
+          type: string
+        signed_at:
+          type: string
+          format: date-time
+        status:
+          type: string
+          enum: [partially_signed, signed]
+        certificate_url:
+          type: string
+          format: uri
+          description: URL to signature certificate
+
+    SignatureAuditTrail:
+      type: object
+      properties:
+        signature_request_id:
+          type: string
+          format: uuid
+        document_id:
+          type: string
+          format: uuid
+        document_hash:
+          type: string
+          description: SHA-256 hash of original document
+        created_at:
+          type: string
+          format: date-time
+        completed_at:
+          type: string
+          format: date-time
+        events:
+          type: array
+          items:
+            $ref: '#/components/schemas/AuditEvent'
+
+    AuditEvent:
+      type: object
+      properties:
+        timestamp:
+          type: string
+          format: date-time
+        event_type:
+          type: string
+          enum: [created, viewed, signed, declined, expired, completed]
+        actor:
+          type: string
+          description: Email of person who performed the action
+        ip_address:
+          type: string
+        user_agent:
+          type: string
+        metadata:
+          type: object
+          additionalProperties: true
+
+    # CAP TABLE SCHEMAS
+    CapTable:
+      type: object
+      properties:
+        company_id:
+          type: string
+          format: uuid
+        company_name:
+          type: string
+        as_of_date:
+          type: string
+          format: date
+        total_authorized_shares:
+          type: integer
+        total_issued_shares:
+          type: integer
+        total_outstanding_shares:
+          type: integer
+        fully_diluted_shares:
+          type: integer
+        entries:
+          type: array
+          items:
+            $ref: '#/components/schemas/CapTableEntry'
+        summary:
+          $ref: '#/components/schemas/CapTableSummary'
+
+    CapTableEntry:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        company_id:
+          type: string
+          format: uuid
+        holder_name:
+          type: string
+        holder_email:
+          type: string
+          format: email
+        holder_type:
+          type: string
+          enum: [founder, employee, investor, advisor, other]
+        security_type:
+          type: string
+          enum: [common, preferred, safe, convertible_note, option, warrant]
+        shares:
+          type: integer
+          description: Number of shares (0 for SAFEs/convertibles)
+        ownership_percentage:
+          type: number
+          format: float
+          description: Percentage of fully diluted ownership
+        investment_amount:
+          type: number
+          format: float
+          description: Investment amount (for SAFEs/convertibles)
+        valuation_cap:
+          type: number
+          format: float
+          description: Valuation cap (for SAFEs)
+        discount:
+          type: number
+          format: float
+          description: Discount percentage (for SAFEs/convertibles)
+        issue_date:
+          type: string
+          format: date
+        vesting_schedule:
+          $ref: '#/components/schemas/VestingSchedule'
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+
+    CapTableEntryRequest:
+      type: object
+      required:
+        - company_id
+        - holder_name
+        - holder_email
+        - holder_type
+        - security_type
+      properties:
+        company_id:
+          type: string
+          format: uuid
+        holder_name:
+          type: string
+        holder_email:
+          type: string
+          format: email
+        holder_type:
+          type: string
+          enum: [founder, employee, investor, advisor, other]
+        security_type:
+          type: string
+          enum: [common, preferred, safe, convertible_note, option, warrant]
+        shares:
+          type: integer
+        investment_amount:
+          type: number
+          format: float
+        valuation_cap:
+          type: number
+          format: float
+        discount:
+          type: number
+          format: float
+        issue_date:
+          type: string
+          format: date
+        vesting_schedule:
+          $ref: '#/components/schemas/VestingSchedule'
+
+    CapTableEntryUpdateRequest:
+      type: object
+      properties:
+        shares:
+          type: integer
+        investment_amount:
+          type: number
+          format: float
+        vesting_schedule:
+          $ref: '#/components/schemas/VestingSchedule'
+
+    VestingSchedule:
+      type: object
+      properties:
+        start_date:
+          type: string
+          format: date
+        cliff_months:
+          type: integer
+          description: Cliff period in months (e.g., 12 for 1 year)
+        vesting_months:
+          type: integer
+          description: Total vesting period in months (e.g., 48 for 4 years)
+        vested_shares:
+          type: integer
+          description: Currently vested shares
+
+    CapTableSummary:
+      type: object
+      properties:
+        total_holders:
+          type: integer
+        by_holder_type:
+          type: object
+          additionalProperties:
+            type: integer
+        by_security_type:
+          type: object
+          additionalProperties:
+            type: integer
+        total_investment:
+          type: number
+          format: float
+
+    # COMMON SCHEMAS
+    Document:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        type:
+          type: string
+          enum: [certificate_of_incorporation, bylaws, irs_ein, other]
+        url:
+          type: string
+          format: uri
+        uploaded_at:
+          type: string
+          format: date-time
+
+    Pagination:
+      type: object
+      properties:
+        page:
+          type: integer
+        limit:
+          type: integer
+        total:
+          type: integer
+        total_pages:
+          type: integer
+
+    Error:
+      type: object
+      required:
+        - error
+        - message
+      properties:
+        error:
+          type: string
+          example: "bad_request"
+        message:
+          type: string
+          example: "Invalid request parameters"
+        details:
+          type: object
+          additionalProperties: true
+
+    ValidationError:
+      type: object
+      required:
+        - error
+        - message
+        - validation_errors
+      properties:
+        error:
+          type: string
+          example: "validation_error"
+        message:
+          type: string
+          example: "Request validation failed"
+        validation_errors:
+          type: array
+          items:
+            type: object
+            properties:
+              field:
+                type: string
+              message:
+                type: string
+
+  responses:
+    BadRequest:
+      description: Bad request
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+
+    Unauthorized:
+      description: Unauthorized - Invalid or missing authentication token
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+
+    NotFound:
+      description: Resource not found
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+
+    ValidationError:
+      description: Validation error
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ValidationError'
